@@ -155,6 +155,12 @@
   .player-card{position:fixed;left:12px;bottom:12px;z-index:45;width:min(380px,calc(100vw - 24px));background:var(--ink);color:var(--cream);border-radius:16px;padding:10px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
   .player-card[hidden]{display:none}
   .player-card .ph{display:flex;justify-content:space-between;align-items:center;padding:0 4px 8px;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:900;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+  .player-card .grip{display:inline-flex;align-items:center;gap:8px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;min-height:36px;padding-right:12px;flex:1}
+  .player-card.dragging .grip{cursor:grabbing}
+  .player-card .grip:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+  .player-card .dots{width:10px;height:14px;background-image:radial-gradient(circle,var(--orange) 1.4px,transparent 1.6px);background-size:5px 5px;opacity:.9}
+  .player-card.dragging{box-shadow:0 24px 50px rgba(0,0,0,.55)}
+  .player-card.dragging iframe{pointer-events:none}
   .player-card .ph button{font:inherit;color:var(--cream);background:none;border:0;cursor:pointer;min-height:36px;min-width:36px}
   .player-card .ph button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
   .player-card .frame16{position:relative;width:100%;aspect-ratio:16/9;min-height:200px;border-radius:10px;overflow:hidden;background:#000}
@@ -345,7 +351,7 @@ from 6 pm till late</dd></div>
 </div>
 
 <aside class="player-card" id="playerCard" hidden aria-label="Music player">
-  <div class="ph"><span>Now playing</span><button type="button" id="playerClose" aria-label="Turn sound off">✕</button></div>
+  <div class="ph"><span class="grip" id="playerGrip" tabindex="0" role="button" aria-label="Move player: drag, or use the arrow keys"><span class="dots" aria-hidden="true"></span>Now playing</span><button type="button" id="playerClose" aria-label="Turn sound off">✕</button></div>
   <div class="frame16" id="playerFrame"></div>
 </aside>
 
@@ -693,7 +699,7 @@ from 6 pm till late</dd></div>
   scrim.addEventListener('keydown', e => { if (e.key === 'Escape') closeDialog(); });
 
   // ---------- sound ----------
-  const VIDEO_ID = 'Bs2XnAPIpfk';
+  const VIDEO_ID = 'fgTbusmZ9Ks';
   const soundBtn = $('soundBtn'), soundLabel = $('soundLabel'), playerCard = $('playerCard'), playerFrame = $('playerFrame');
   function soundOn(){
     const f = document.createElement('iframe');
@@ -712,6 +718,30 @@ from 6 pm till late</dd></div>
   }
   soundBtn.addEventListener('click', () => (soundBtn.getAttribute('aria-pressed') === 'true' ? soundOff() : soundOn()));
   $('playerClose').addEventListener('click', () => { soundOff(); soundBtn.focus(); });
+
+  // drag the player by its header (mouse, touch, or arrow keys on the handle)
+  const grip = $('playerGrip');
+  function placeCard(x, y){
+    const r = playerCard.getBoundingClientRect();
+    const nx = Math.max(6, Math.min(window.innerWidth - r.width - 6, x));
+    const ny = Math.max(6, Math.min(window.innerHeight - r.height - 6, y));
+    playerCard.style.left = nx + 'px'; playerCard.style.top = ny + 'px'; playerCard.style.bottom = 'auto';
+  }
+  let drag = null;
+  grip.addEventListener('pointerdown', e => {
+    const r = playerCard.getBoundingClientRect();
+    drag = { dx: e.clientX - r.left, dy: e.clientY - r.top, id: e.pointerId };
+    grip.setPointerCapture(e.pointerId); playerCard.classList.add('dragging'); e.preventDefault();
+  });
+  grip.addEventListener('pointermove', e => { if (drag && e.pointerId === drag.id) placeCard(e.clientX - drag.dx, e.clientY - drag.dy); });
+  const endDrag = e => { if (drag && e.pointerId === drag.id){ drag = null; playerCard.classList.remove('dragging'); } };
+  grip.addEventListener('pointerup', endDrag); grip.addEventListener('pointercancel', endDrag);
+  grip.addEventListener('keydown', e => {
+    const step = e.shiftKey ? 60 : 20, k = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+    if (!k) return; e.preventDefault();
+    const r = playerCard.getBoundingClientRect(); placeCard(r.left + k[0], r.top + k[1]);
+  });
+  window.addEventListener('resize', () => { if (!playerCard.hidden && playerCard.style.top){ const r = playerCard.getBoundingClientRect(); placeCard(r.left, r.top); } });
 
   // ---------- song suggestions (Apple Music catalogue, no key needed) ----------
   const songList = $('songList');
