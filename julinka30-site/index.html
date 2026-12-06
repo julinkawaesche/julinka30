@@ -282,6 +282,7 @@
         <button type="button" id="prevBtn" aria-label="Previous record">←</button>
         <button type="button" id="flipBtn">Flip</button>
         <button type="button" id="nextBtn" aria-label="Next record">→</button>
+        <button type="button" id="shuffleBtn" aria-label="Shuffle the crate"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M3 7h3.5c2 0 3 1 4.2 2.8l2.6 4.4C14.5 16 15.5 17 17.5 17H21M3 17h3.5c1.3 0 2.2-.4 3-1.2M14.5 8.2c.8-.8 1.7-1.2 3-1.2H21M18 4l3 3-3 3M18 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Shuffle</button>
       </div>
       <div class="player">
         <iframe src="https://open.spotify.com/embed/playlist/04dImv1kCq4x11O6ccXNsH?utm_source=generator&amp;theme=0" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Julinka's birthday playlist on Spotify"></iframe>
@@ -594,6 +595,20 @@ from 6 pm till late</dd></div>
   function buildRecords(){
     records = TRACKS.map((t, i) => ({ key: 'p' + i, title: t[0], artist: t[1], era: t[2], by: null }));
     guests.filter(g => g.song).forEach(g => records.push({ key: 'g' + g.id, title: g.song, artist: g.artist || 'Unknown artist', by: g.name }));
+    records.forEach((r, i) => { r.n = i; });
+    if (shuffleOrder){
+      const pos = new Map(shuffleOrder.map((k, i) => [k, i]));
+      records.sort((a, b) => (pos.has(a.key) ? pos.get(a.key) : 1e6 + a.n) - (pos.has(b.key) ? pos.get(b.key) : 1e6 + b.n));
+    }
+  }
+  let shuffleOrder = null, jumpToStart = false;
+  function shuffleCrate(){
+    const keys = records.map(r => r.key);
+    for (let i = keys.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [keys[i], keys[j]] = [keys[j], keys[i]]; }
+    shuffleOrder = keys;
+    current = 0; jumpToStart = true;
+    renderCrate();
+    requestAnimationFrame(() => { scrollToIndex(0, false); layout(); });
   }
   function renderCrate(){
     const keepKey = records[current] ? records[current].key : null;
@@ -606,12 +621,12 @@ from 6 pm till late</dd></div>
       const card = document.createElement('div'); card.className = 'card';
       const front = document.createElement('button'); front.type = 'button'; front.className = 'face front';
       front.setAttribute('aria-label', `${r.title} by ${r.artist}${r.by ? ', nominated by ' + r.by : ''}. Flip sleeve`);
-      front.innerHTML = sleeveSVG(r, i);
+      front.innerHTML = sleeveSVG(r, r.n);
       if (r.by){ const st = document.createElement('span'); st.className = 'sticker'; st.textContent = '+ ' + r.by; front.appendChild(st); }
       front.addEventListener('click', () => { if (i === current) toggleFlip(slot); else goTo(i); });
       const back = document.createElement('div'); back.className = 'face back';
       const top = document.createElement('div');
-      const side = document.createElement('div'); side.className = 'side'; side.textContent = (i % 2 ? 'Side B' : 'Side A') + ' — No. ' + String(i + 1).padStart(2, '0');
+      const side = document.createElement('div'); side.className = 'side'; side.textContent = (r.n % 2 ? 'Side B' : 'Side A') + ' — No. ' + String(r.n + 1).padStart(2, '0');
       const t = document.createElement('div'); t.className = 't'; t.textContent = r.title;
       const a = document.createElement('div'); a.className = 'a'; a.textContent = r.artist;
       top.append(side, t, a);
@@ -626,7 +641,8 @@ from 6 pm till late</dd></div>
       back.append(top, bottom);
       card.append(front, back); sleeve.appendChild(card); slot.appendChild(sleeve); crateEl.appendChild(slot);
     });
-    const idx = keepKey ? records.findIndex(r => r.key === keepKey) : -1;
+    const idx = (keepKey && !jumpToStart) ? records.findIndex(r => r.key === keepKey) : -1;
+    jumpToStart = false;
     current = idx >= 0 ? idx : Math.min(current, records.length - 1);
     requestAnimationFrame(() => { scrollToIndex(current, false); layout(); });
   }
@@ -697,6 +713,8 @@ from 6 pm till late</dd></div>
   document.querySelectorAll('[data-open-rsvp]').forEach(b => b.addEventListener('click', openDialog));
   scrim.addEventListener('click', e => { if (e.target === scrim || e.target.hasAttribute('data-close')) closeDialog(); });
   scrim.addEventListener('keydown', e => { if (e.key === 'Escape') closeDialog(); });
+
+  $('shuffleBtn').addEventListener('click', shuffleCrate);
 
   // ---------- sound ----------
   const VIDEO_ID = 'fgTbusmZ9Ks';
