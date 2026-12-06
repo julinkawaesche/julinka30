@@ -133,6 +133,15 @@
   .player iframe{display:block;border:0;border-radius:12px}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
+  .combo{position:relative}
+  .suggest{list-style:none;margin:6px 0 0;padding:6px;background:#FFF6EA;border:2px solid var(--ink);border-radius:16px;max-height:280px;overflow:auto}
+  .suggest[hidden]{display:none}
+  .suggest li{display:flex;flex-direction:column;gap:2px;padding:9px 12px;border-radius:10px;cursor:pointer;min-height:44px;justify-content:center}
+  .suggest li[aria-selected=true],.suggest li:hover{background:var(--ink);color:var(--orange)}
+  .suggest .t{font-weight:700;font-size:15px;line-height:1.2}
+  .suggest .a{font-size:13px;font-weight:600;opacity:.85}
+  .hint{font-size:12.5px;font-weight:600;margin:6px 0 0;opacity:.85}
+
   /* dialog */
   .scrim{position:fixed;inset:0;background:rgba(12,14,20,.65);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
   .scrim[hidden]{display:none}
@@ -320,7 +329,11 @@ from 6 pm till late</dd></div>
       <label for="nameIn">Your name</label>
       <input type="text" id="nameIn" maxlength="24" autocomplete="given-name" placeholder="e.g. Lena" required>
       <label for="songIn">Your song</label>
-      <input type="text" id="songIn" maxlength="60" autocomplete="off" placeholder="e.g. September" required>
+      <div class="combo">
+        <input type="text" id="songIn" maxlength="60" autocomplete="off" placeholder="Start typing, e.g. September" required role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="songList" aria-describedby="songHint">
+        <ul class="suggest" id="songList" role="listbox" aria-label="Suggested songs" hidden></ul>
+      </div>
+      <p class="hint" id="songHint">Pick the right one from the suggestions, or just type it in.</p>
       <label for="artistIn">Artist</label>
       <input type="text" id="artistIn" maxlength="40" autocomplete="off" placeholder="e.g. Earth, Wind &amp; Fire">
       <div class="hp" aria-hidden="true"><label for="website">Leave empty</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
@@ -650,6 +663,66 @@ from 6 pm till late</dd></div>
   document.querySelectorAll('[data-open-rsvp]').forEach(b => b.addEventListener('click', openDialog));
   scrim.addEventListener('click', e => { if (e.target === scrim || e.target.hasAttribute('data-close')) closeDialog(); });
   scrim.addEventListener('keydown', e => { if (e.key === 'Escape') closeDialog(); });
+
+  // ---------- song suggestions (Apple Music catalogue, no key needed) ----------
+  const songList = $('songList');
+  let sugTimer = null, sugReq = 0, sugItems = [], sugActive = -1;
+  function hideSug(){ songList.hidden = true; songIn.setAttribute('aria-expanded', 'false'); songIn.removeAttribute('aria-activedescendant'); sugActive = -1; }
+  function markSug(){
+    [...songList.children].forEach((li, i) => li.setAttribute('aria-selected', String(i === sugActive)));
+    if (sugActive >= 0){ songIn.setAttribute('aria-activedescendant', 'sug-' + sugActive); songList.children[sugActive].scrollIntoView({ block: 'nearest' }); }
+    else songIn.removeAttribute('aria-activedescendant');
+  }
+  function pickSug(i){
+    const it = sugItems[i]; if (!it) return;
+    songIn.value = it.title.slice(0, 60);
+    artistIn.value = it.artist.slice(0, 40);
+    hideSug();
+    saveBtn.focus();
+  }
+  function renderSug(){
+    songList.textContent = '';
+    if (!sugItems.length){ hideSug(); return; }
+    sugItems.forEach((it, i) => {
+      const li = document.createElement('li'); li.id = 'sug-' + i; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', 'false');
+      const t = document.createElement('span'); t.className = 't'; t.textContent = it.title;
+      const a = document.createElement('span'); a.className = 'a'; a.textContent = it.artist + (it.year ? ' · ' + it.year : '');
+      li.append(t, a);
+      li.addEventListener('mousedown', e => { e.preventDefault(); pickSug(i); });
+      songList.appendChild(li);
+    });
+    sugActive = -1; songList.hidden = false; songIn.setAttribute('aria-expanded', 'true');
+  }
+  async function searchSongs(q){
+    const id = ++sugReq;
+    const term = (q + ' ' + artistIn.value.trim()).trim();
+    try {
+      const res = await fetch('https://itunes.apple.com/search?entity=song&limit=10&country=CH&term=' + encodeURIComponent(term));
+      const data = await res.json();
+      if (id !== sugReq || document.activeElement !== songIn) return;
+      const seen = new Set();
+      sugItems = (Array.isArray(data.results) ? data.results : [])
+        .filter(r => r && typeof r.trackName === 'string' && typeof r.artistName === 'string')
+        .map(r => ({ title: r.trackName, artist: r.artistName, year: typeof r.releaseDate === 'string' ? r.releaseDate.slice(0, 4) : '' }))
+        .filter(r => { const k = (r.title + '|' + r.artist).toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; })
+        .slice(0, 6);
+      renderSug();
+    } catch (e){ if (id === sugReq) hideSug(); }
+  }
+  songIn.addEventListener('input', () => {
+    clearTimeout(sugTimer);
+    const q = songIn.value.trim();
+    if (q.length < 2){ sugReq++; hideSug(); return; }
+    sugTimer = setTimeout(() => searchSongs(q), 280);
+  });
+  songIn.addEventListener('keydown', e => {
+    if (songList.hidden) return;
+    if (e.key === 'ArrowDown'){ e.preventDefault(); sugActive = Math.min(sugItems.length - 1, sugActive + 1); markSug(); }
+    else if (e.key === 'ArrowUp'){ e.preventDefault(); sugActive = Math.max(-1, sugActive - 1); markSug(); }
+    else if (e.key === 'Enter' && sugActive >= 0){ e.preventDefault(); pickSug(sugActive); }
+    else if (e.key === 'Escape'){ e.stopPropagation(); hideSug(); }
+  });
+  songIn.addEventListener('blur', () => setTimeout(hideSug, 150));
 
   let busy = false;
   form.addEventListener('submit', async e => {
