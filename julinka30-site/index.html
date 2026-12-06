@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birthday Invitation</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400;100..125,600;100..125,900&family=Audiowide&family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500;700&family=Monoton&family=Playfair+Display:ital,wght@1,600&family=Shrikhand&family=Unbounded:wght@700&display=swap">
+<style>
+  :root{
+    --orange:#DE7232; --blue:#2F64C0; --ink:#0C0E14; --mustard:#EDBA54; --cream:#F3E6D3; --line:#2A2D36;
+    --night:#0C0E14; --mute:#3B2A1E;
+    --s1:#F0C04A; --s2:#EF8A2F; --s3:#E0412E; --s4:#C23A93; --s5:#7D3CD1;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{margin:0;background:var(--ink);color:var(--ink)}
+  body{font-family:'Archivo',sans-serif;font-stretch:100%;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .wide{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase;letter-spacing:-.005em}
+
+  /* frame + stripes */
+  .frame{padding:clamp(8px,1.6vw,18px)}
+  .panel{position:relative;background:var(--orange);overflow:hidden}
+  .stripes{position:absolute;top:0;bottom:0;left:clamp(14px,3vw,40px);display:flex;z-index:1}
+  .stripes i{display:block;width:clamp(6px,1.1vw,13px);height:100%}
+  .inner{position:relative;z-index:2;padding-left:clamp(56px,10vw,150px);padding-right:clamp(18px,5vw,70px)}
+
+  /* nav */
+  nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:10px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:14px;text-decoration:none}
+  .brand svg{width:34px;height:34px}
+  .links{display:flex;gap:clamp(14px,3vw,34px);font-size:14px;font-weight:600}
+  .links a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+  .links a:hover{text-decoration:underline;text-underline-offset:4px}
+  .plus{width:48px;height:48px;border-radius:50%;background:transparent;border:1.5px solid var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s ease,transform .25s ease}
+  .plus:hover{background:var(--ink);transform:rotate(90deg)}
+  .plus:hover path{stroke:var(--orange)}
+  .plus svg{width:44%;height:44%}
+
+  /* hero */
+  .hero{position:relative;min-height:clamp(560px,92vh,880px);padding-bottom:60px}
+  .deco{position:absolute;inset:0;pointer-events:none;z-index:0}
+  .rings{position:absolute;right:-4%;top:-8%;width:min(62vw,620px);height:auto}
+  .vinyl{transform-box:fill-box;transform-origin:center;animation:spin 3s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .tear1{position:absolute;left:44%;top:-6%;width:min(16vw,150px);height:auto}
+  .tear2{position:absolute;left:34%;bottom:-4%;width:min(22vw,210px);height:auto}
+  .tear3{position:absolute;right:6%;bottom:-6%;width:min(10vw,90px);height:auto}
+  .badge{position:relative;z-index:2;display:inline-flex;margin-top:clamp(28px,6vw,70px)}
+  .badge svg{width:clamp(190px,26vw,280px);height:auto}
+  .stars{position:relative;z-index:2;display:flex;gap:6px;margin-top:clamp(30px,6vw,70px)}
+  .stars svg{width:clamp(44px,6vw,70px);height:auto}
+  h1{position:relative;z-index:2;margin:18px 0 0;font-size:clamp(31px,6.6vw,88px);line-height:.98;max-width:13.5em}
+  h1 .w{color:#FFF6EA;display:block}
+  .hero-foot{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:30px;flex-wrap:wrap}
+  .hero-foot p{margin:0;max-width:520px;font-size:clamp(16px,1.8vw,19px);line-height:1.5;font-weight:600}
+  .down{width:clamp(64px,8vw,84px);height:clamp(64px,8vw,84px);border-radius:50%;border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;text-decoration:none;flex-shrink:0;transition:background .2s ease}
+  .down:hover{background:var(--ink)}
+  .down:hover path{stroke:var(--orange)}
+  .down svg{width:30%;height:30%}
+
+  /* dark sections */
+  .dark{background:var(--ink);color:var(--cream);position:relative;z-index:3}
+  .sec{padding-top:clamp(60px,9vw,110px);padding-bottom:clamp(30px,5vw,50px)}
+  .sec h2{margin:0;font-size:clamp(36px,7vw,84px);line-height:.95}
+  .dark h2{color:var(--orange)}
+  .kicker{font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .kicker::before{content:"";width:28px;height:1.5px;background:currentColor}
+  .table{margin-top:36px;border-top:1.5px solid var(--orange)}
+  .row{display:grid;grid-template-columns:minmax(120px,260px) minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+  .row dt{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:.04em;color:var(--orange);padding-top:4px}
+  .row dd{margin:0;font-size:clamp(18px,2.3vw,24px);line-height:1.35;font-weight:600;white-space:pre-line}
+
+  /* crate */
+  .crate-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+  .counter{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:900;font-size:clamp(18px,2.4vw,26px);color:var(--mustard)}
+  .lede{font-size:clamp(16px,1.9vw,19px);line-height:1.55;font-weight:600;max-width:640px;margin:20px 0 0}
+  .crate-wrap{position:relative;background:var(--ink);padding:40px 0 40px;overflow:hidden}
+  .crate{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;perspective:1100px;padding:10px calc(50% - var(--sw)/2) 26px;scrollbar-width:none;--sw:min(68vw,320px)}
+  .crate::-webkit-scrollbar{display:none}
+  .slot{flex:0 0 var(--sw);height:var(--sw);scroll-snap-align:center;position:relative;margin:0 calc(var(--sw) * -0.16)}
+  .sleeve{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .12s linear;will-change:transform}
+  .card{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+  .slot.flipped .card{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+  .front{border:0;padding:0;margin:0;cursor:pointer;background:none;display:block;width:100%;height:100%}
+  .front svg{display:block;width:100%;height:100%}
+  .front::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .4  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+  .back{transform:rotateY(180deg);background:var(--orange);color:var(--ink);padding:20px 20px 16px;display:flex;flex-direction:column;justify-content:space-between}
+  .back .side{font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+  .back .t{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:clamp(17px,4.4vw,22px);line-height:1.05;margin-top:10px;word-break:break-word}
+  .back .a{font-size:14px;font-weight:600;margin-top:8px}
+  .back .by{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+  .back .links{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .back a,.back button{font-family:inherit;font-weight:600;font-size:13px;letter-spacing:.04em;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+  .sticker{position:absolute;top:10px;right:10px;background:var(--orange);color:var(--ink);font-size:10px;font-weight:900;font-stretch:125%;letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-radius:999px;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
+  .crate-ctl{display:flex;justify-content:center;align-items:center;gap:14px;position:relative}
+  .crate-ctl button{font-family:inherit;font-weight:600;font-size:14px;color:var(--cream);background:none;border:1.5px solid var(--cream);border-radius:999px;cursor:pointer;min-height:44px;min-width:56px;padding:0 16px}
+  .crate-ctl button:hover{background:var(--cream);color:var(--ink)}
+  .nowtitle{color:var(--cream);text-align:center;font-size:14px;font-weight:600;margin:6px 20px 14px;min-height:22px;position:relative}
+
+  /* rsvp (orange) */
+  .rsvp-sec{position:relative}
+  .rsvp-sec .rings2{position:absolute;right:-8%;top:10%;width:min(48vw,460px);height:auto;pointer-events:none}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:30px;position:relative;z-index:2}
+  .pill{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:clamp(15px,2vw,18px);letter-spacing:.02em;background:var(--ink);color:var(--orange);border:0;border-radius:999px;padding:20px 32px;min-height:60px;cursor:pointer;transition:transform .15s ease}
+  .pill:hover{transform:scale(1.03)}
+  .textlink{font-weight:600;font-size:15px;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+  .pill:focus-visible,.plus:focus-visible,.down:focus-visible,.links a:focus-visible,.textlink:focus-visible,.front:focus-visible,.back a:focus-visible,.back button:focus-visible,.crate-ctl button:focus-visible,input:focus-visible,.ghost:focus-visible,.x:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  .note{font-size:14px;font-weight:600;position:relative;z-index:2}
+  .status{font-size:14px;font-weight:600;margin-top:12px;position:relative;z-index:2}
+  .guests{list-style:none;margin:28px 0 0;padding:0;border-top:2px solid var(--ink);position:relative;z-index:2}
+  .guests li{display:grid;grid-template-columns:minmax(110px,260px) minmax(0,1fr) auto;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid var(--ink);font-size:16px;font-weight:600}
+  .guests .gn{font-stretch:125%;font-weight:900;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis}
+  .guests .gs{overflow:hidden;text-overflow:ellipsis}
+  .x{font-family:inherit;font-weight:900;font-size:13px;border:0;background:none;color:var(--ink);cursor:pointer;min-height:36px;min-width:36px}
+  .x[data-confirm]{background:var(--ink);color:var(--orange);padding:0 8px;border-radius:999px}
+  .empty{padding:14px 0;border-bottom:1px solid var(--ink);font-size:16px;font-weight:600}
+
+  /* footer */
+  .foot{padding-top:clamp(50px,8vw,90px);padding-bottom:50px}
+  .foot .big{margin:0;font-size:clamp(28px,6vw,70px);line-height:.95;color:var(--orange)}
+  .foot .meta{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:34px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;font-weight:600;line-height:1.6;color:var(--cream)}
+
+  /* photo row */
+  .pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.4vw,16px);margin:0 0 clamp(40px,6vw,70px)}
+  .pic{margin:0}
+  .pic img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+
+  .player{max-width:640px;margin:26px auto 0;padding:0 20px}
+  .player iframe{display:block;border:0;border-radius:12px}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+  /* dialog */
+  .scrim{position:fixed;inset:0;background:rgba(12,14,20,.65);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+  .scrim[hidden]{display:none}
+  .dlg{background:var(--orange);width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:26px 24px 22px;border:3px solid var(--ink);border-radius:18px}
+  .dlg h3{margin:0;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:30px;line-height:1}
+  .dlg .sub{font-size:15px;font-weight:600;line-height:1.5;margin:10px 0 0}
+  .dlg label{display:block;margin-top:18px;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+  .dlg input[type=text]{display:block;width:100%;margin-top:6px;font-family:inherit;font-weight:600;font-size:18px;padding:12px 14px;border:2px solid var(--ink);background:#FFF6EA;color:var(--ink);border-radius:999px}
+  .check{display:flex !important;align-items:center;gap:10px;text-transform:none !important;letter-spacing:0 !important;font-size:14px !important}
+  .check input{width:22px;height:22px;accent-color:var(--ink)}
+  .rowbtns{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:22px}
+  .ghost{font-family:inherit;font-weight:600;font-size:14px;background:none;border:0;color:var(--ink);cursor:pointer;min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:3px}
+  .msg{font-size:14px;font-weight:600;margin-top:12px;color:#5A0E07}
+  .msg:empty{display:none}
+
+  @media (max-width:640px){
+    .links{display:none}
+    .rings{width:86vw;right:-30%;top:-4%}
+    .tear1{left:58%}
+    .row{grid-template-columns:minmax(0,1fr);gap:6px}
+    .guests li{grid-template-columns:minmax(0,1fr) auto}
+    .guests .gs{grid-column:1 / 2;grid-row:2}
+    .rsvp-sec .rings2{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .vinyl{animation:none}
+    .sleeve,.card{transition:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div class="frame">
+<main class="panel">
+  <div class="stripes" aria-hidden="true"><i style="background:var(--s1)"></i><i style="background:var(--s2)"></i><i style="background:var(--s3)"></i><i style="background:var(--s4)"></i><i style="background:var(--s5)"></i></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="deco" aria-hidden="true">
+      <svg class="rings" viewBox="0 0 600 420">
+        <g fill="none" stroke="#0C0E14" stroke-width="1.2">
+          <circle cx="210" cy="200" r="150"/><circle cx="250" cy="200" r="150"/><circle cx="290" cy="200" r="150"/><circle cx="330" cy="200" r="150"/><circle cx="370" cy="200" r="150"/><circle cx="410" cy="200" r="150"/>
+        </g>
+        <g class="vinyl">
+          <circle cx="310" cy="200" r="64" fill="#0C0E14"/>
+          <circle cx="310" cy="200" r="54" fill="none" stroke="#2A2D36" stroke-width="1"/><circle cx="310" cy="200" r="46" fill="none" stroke="#2A2D36" stroke-width="1"/><circle cx="310" cy="200" r="38" fill="none" stroke="#2A2D36" stroke-width="1"/>
+          <circle cx="310" cy="200" r="18" fill="#EDBA54"/><path d="M310 182 A18 18 0 0 1 328 200 L310 200 Z" fill="#DE7232"/>
+          <circle cx="310" cy="200" r="3" fill="#0C0E14"/>
+          <path d="M282 168 A44 44 0 0 1 318 157" stroke="#fff" stroke-width="2" fill="none" opacity=".35"/>
+        </g>
+      </svg>
+      <svg class="tear1" viewBox="0 0 120 360"><path d="M52 0 L96 0 L88 34 L104 60 L84 98 L98 132 L74 170 L86 206 L62 240 L70 276 L46 312 L52 360 L28 360 L34 318 L18 284 L36 246 L22 210 L44 174 L30 138 L52 104 L38 70 L58 38 Z" fill="#2F64C0"/></svg>
+      <svg class="tear2" viewBox="0 0 200 300"><path d="M118 0 L150 18 L136 52 L158 84 L132 120 L150 156 L120 186 L136 222 L106 256 L116 300 L40 300 L58 262 L40 230 L70 196 L52 160 L84 128 L70 92 L98 62 L86 26 Z" fill="#2F64C0"/></svg>
+      <svg class="tear3" viewBox="0 0 80 240"><path d="M36 0 L64 10 L52 46 L70 78 L46 116 L60 150 L38 190 L48 240 L14 240 L24 196 L8 160 L30 122 L16 86 L36 50 L22 18 Z" fill="#2F64C0"/></svg>
+    </div>
+
+    <div class="inner">
+      <nav aria-label="Main">
+        <a class="brand" href="#top" aria-label="Julinka's birthday, top of page">
+          <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#0C0E14" stroke-width="1.5"/><circle cx="17" cy="17" r="8" fill="none" stroke="#0C0E14" stroke-width="1.5"/><circle cx="17" cy="17" r="2.2" fill="#0C0E14"/></svg>
+          <span>Julinka's</span>
+        </a>
+        <div class="links"><a href="#crate">Records</a><a href="#night">The night</a><a href="#rsvp">RSVP</a></div>
+        <button class="plus" id="plusBtn" type="button" aria-label="RSVP and add a record">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 V22 M2 12 H22" stroke="#0C0E14" stroke-width="1.8"/></svg>
+        </button>
+      </nav>
+
+      <div class="badge">
+        <svg viewBox="0 0 280 110" role="img" aria-label="44 records">
+          <ellipse cx="140" cy="55" rx="138" ry="53" fill="#0C0E14"/>
+          <path d="M60 18 C 90 50, 70 80, 110 100 M190 10 C 170 40, 210 70, 196 104" stroke="#F3E6D3" stroke-width="1.2" fill="none"/>
+          <text id="badgeCount" x="140" y="58" text-anchor="middle" font-family="Archivo, sans-serif" font-stretch="125%" font-weight="900" font-size="36" fill="#F3E6D3">44+</text>
+          <text x="140" y="80" text-anchor="middle" font-family="Archivo, sans-serif" font-stretch="125%" font-weight="900" font-size="12" letter-spacing="1.5" fill="#F3E6D3">RECORDS</text>
+        </svg>
+      </div>
+
+      <div class="stars" aria-hidden="true">
+        <svg viewBox="0 0 70 70"><path d="M35 2 V68 M2 35 H68 M11 11 L59 59 M59 11 L11 59 M20 4 L50 66 M4 20 L66 50 M50 4 L20 66 M66 20 L4 50" stroke="#0C0E14" stroke-width="1.1"/></svg>
+        <svg viewBox="0 0 70 70"><path d="M35 2 V68 M2 35 H68 M11 11 L59 59 M59 11 L11 59 M20 4 L50 66 M4 20 L66 50 M50 4 L20 66 M66 20 L4 50" stroke="#0C0E14" stroke-width="1.1"/></svg>
+        <svg viewBox="0 0 70 70"><path d="M35 2 V68 M2 35 H68 M11 11 L59 59 M59 11 L11 59 M20 4 L50 66 M4 20 L66 50 M50 4 L20 66 M66 20 L4 50" stroke="#0C0E14" stroke-width="1.1"/></svg>
+      </div>
+
+      <h1 class="wide" id="top"><span class="w">Julinka turns 30:</span>one night of very good friends</h1>
+
+      <div class="hero-foot">
+        <p>On Saturday, May 8th, 2027 the room becomes a dancefloor. Dig through the crate, RSVP and add one song of your own.</p>
+        <a class="down" href="#crate" aria-label="Go to the records">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 V21 M5 14 L12 21 L19 14" stroke="#0C0E14" stroke-width="1.6" fill="none"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRATE (dark) -->
+  <section class="dark" id="crate" aria-labelledby="h-crate">
+    <div class="inner sec">
+      <div class="kicker" style="color:var(--mustard)">The birthday playlist</div>
+      <div class="crate-head">
+        <h2 class="wide" id="h-crate">Dig the crate</h2>
+        <div class="counter" id="counter" aria-live="polite"></div>
+      </div>
+      <p class="lede">One sleeve per song. Swipe to dig, tap the record in front to flip it over.</p>
+    </div>
+    <div class="crate-wrap">
+      <div class="crate" id="crateEl" role="region" aria-label="Record crate" tabindex="0"></div>
+      <div class="nowtitle" id="nowTitle"></div>
+      <div class="crate-ctl">
+        <button type="button" id="prevBtn" aria-label="Previous record">←</button>
+        <button type="button" id="flipBtn">Flip</button>
+        <button type="button" id="nextBtn" aria-label="Next record">→</button>
+      </div>
+      <div class="player">
+        <iframe src="https://open.spotify.com/embed/playlist/04dImv1kCq4x11O6ccXNsH?utm_source=generator&amp;theme=0" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Julinka's birthday playlist on Spotify"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE NIGHT (dark) -->
+  <section class="dark" id="night" aria-labelledby="h-night">
+    <div class="inner sec" style="padding-bottom:clamp(60px,9vw,110px)">
+      <h2 class="wide" id="h-night">The night</h2>
+      <dl class="table">
+        <div class="row"><dt>When</dt><dd>Saturday, May 8th
+from 6 pm till late</dd></div>
+        <div class="row"><dt>Where</dt><dd>Viadukt, Zürich</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- RSVP (orange) -->
+  <section class="rsvp-sec" id="rsvp" aria-labelledby="h-rsvp">
+    <svg class="rings2" viewBox="0 0 460 300" aria-hidden="true"><g fill="none" stroke="#0C0E14" stroke-width="1.1"><circle cx="150" cy="150" r="120"/><circle cx="190" cy="150" r="120"/><circle cx="230" cy="150" r="120"/><circle cx="270" cy="150" r="120"/><circle cx="310" cy="150" r="120"/></g></svg>
+    <div class="inner sec" style="padding-bottom:clamp(60px,9vw,100px)">
+      <div class="kicker">Guest list</div>
+      <h2 class="wide" id="h-rsvp" style="position:relative;z-index:2">RSVP &amp; add<br>a record</h2>
+      <p class="lede" style="position:relative;z-index:2">Say you're coming and nominate one song. Your record lands in the crate right away, and on the playlist before the party.</p>
+      <div class="cta-row">
+        <button class="pill" id="rsvpBtn" type="button">I'm in + add a record</button>
+        <a class="textlink" href="https://open.spotify.com/playlist/04dImv1kCq4x11O6ccXNsH" target="_blank" rel="noopener">Playlist on Spotify ↗</a>
+      </div>
+      <div class="note" id="rsvpNote" style="margin-top:14px"></div>
+      <h3 class="sr" id="h-guests">Guest list</h3>
+      <div class="status" id="status" aria-live="polite"></div>
+      <ul class="guests" id="guests" aria-labelledby="h-guests"></ul>
+      <button class="sr" type="button" data-open-rsvp tabindex="-1">RSVP</button>
+    </div>
+  </section>
+
+  <!-- FOOTER (dark) -->
+  <footer class="dark">
+    <div class="inner foot">
+      <div class="pics">
+        <figure class="pic"><img src="photos/party-10.jpg" alt="Two friends in white linen trousers crossing a cobbled city street arm in arm" loading="lazy" width="720" height="900"></figure>
+        <figure class="pic"><img src="photos/party-11.jpg" alt="A friend laughing at a long dinner table in a green-framed glasshouse restaurant" loading="lazy" width="720" height="900"></figure>
+        <figure class="pic"><img src="photos/party-12.jpg" alt="Friends chatting on a bench against a tiled wall in a warmly lit bar" loading="lazy" width="720" height="900"></figure>
+        <figure class="pic"><img src="photos/party-4.jpg" alt="Two people running hand in hand along a sunny dirt path between pine trees" loading="lazy" width="720" height="900"></figure>
+        <figure class="pic"><img src="photos/party-5.jpg" alt="Two friends dancing on a rocky beach at sunset" loading="lazy" width="720" height="900"></figure>
+        <figure class="pic"><img src="photos/party-6.jpg" alt="Friends laughing in a crowd at an open-air party under a blue sky" loading="lazy" width="720" height="900"></figure>
+        <figure class="pic"><img src="photos/party-7.jpg" alt="Two friends taking a mirror selfie by a lakeside lido with mountains behind" loading="lazy" width="720" height="900"></figure>
+        <figure class="pic"><img src="photos/party-8.jpg" alt="Two friends at an outdoor dinner table under colourful flags" loading="lazy" width="720" height="900"></figure>
+        <figure class="pic"><img src="photos/party-9.jpg" alt="Friends laughing on wooden pallets at a night-time open-air bar" loading="lazy" width="720" height="900"></figure>
+        <figure class="pic"><img src="photos/party-1.jpg" alt="Friends laughing under colourful party bunting" loading="lazy" width="720" height="900"></figure>
+        <figure class="pic"><img src="photos/party-2.jpg" alt="Friends hugging and dancing in a living room at a party" loading="lazy" width="720" height="900"></figure>
+        <figure class="pic"><img src="photos/party-3.jpg" alt="Three friends cheek to cheek, grinning at the camera" loading="lazy" width="720" height="900"></figure>
+        <figure class="pic"><img src="photos/party-13.jpg" alt="Two friends posing at a lakeside beach bar with string lights and mountains at dusk" loading="lazy" width="720" height="900"></figure>
+        <figure class="pic"><img src="photos/party-14.jpg" alt="A friend outside an old arched gelateria with red GELATI lettering" loading="lazy" width="720" height="900"></figure>
+        <figure class="pic"><img src="photos/party-15.jpg" alt="Two friends walking down a sunny Italian street towards green hills" loading="lazy" width="720" height="900"></figure>
+        <figure class="pic"><img src="photos/party-16.jpg" alt="Friends dancing and high-fiving at a packed bar" loading="lazy" width="720" height="900"></figure>
+        <figure class="pic"><img src="photos/party-17.jpg" alt="A couple sharing a kiss on a boat at sunset on a lake" loading="lazy" width="720" height="900"></figure>
+        <figure class="pic"><img src="photos/party-18.jpg" alt="A couple in traditional dress smiling at each other on a terrace above a green mountain valley" loading="lazy" width="720" height="900"></figure>
+      </div>
+      <p class="big wide">See you on<br>the dance floor</p>
+      <div class="meta"><span>Questions? Text Julinka at +41 78 692 0020</span></div>
+    </div>
+  </footer>
+</main>
+</div>
+
+<div class="scrim" id="scrim" hidden>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <h3 id="dlgTitle">I'm in</h3>
+    <p class="sub">Your record goes straight into the crate.</p>
+    <form id="form" novalidate>
+      <label for="nameIn">Your name</label>
+      <input type="text" id="nameIn" maxlength="24" autocomplete="given-name" placeholder="e.g. Lena" required>
+      <label for="songIn">Your song</label>
+      <input type="text" id="songIn" maxlength="60" autocomplete="off" placeholder="e.g. September" required>
+      <label for="artistIn">Artist</label>
+      <input type="text" id="artistIn" maxlength="40" autocomplete="off" placeholder="e.g. Earth, Wind &amp; Fire">
+      <div class="hp" aria-hidden="true"><label for="website">Leave empty</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
+      <div class="msg" id="msg" role="alert"></div>
+      <div class="rowbtns">
+        <button class="pill" type="submit" id="saveBtn">Count me in</button>
+        <button class="ghost" type="button" data-close>Cancel</button>
+      </div>
+      <p class="sub" style="font-size:13px">Trouble? Text Julinka at +41 78 692 0020.</p>
+    </form>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  const PLAYLIST = 'https://open.spotify.com/playlist/04dImv1kCq4x11O6ccXNsH';
+  const TRACKS = [
+    ['Sapore di sale','Gino Paoli','italo'],['Figli delle stelle','Alan Sorrenti','disco'],['Gloria','Umberto Tozzi','italo'],
+    ['Felicità','Al Bano & Romina Power','italo'],['Live Is Life','Opus','eighties'],['The Mother We Share','CHVRCHES','club'],
+    ['Fake ID (Coke & Rum Remix)','Riton, Kah-Lo & GEE LEE','club'],['Ain’t Nobody (Loves Me Better)','Felix Jaehn feat. Jasmine Thompson','club'],
+    ['Vois sur ton chemin (Techno Mix)','BENNETT','club'],['You & Me (Flume Remix)','Disclosure, Eliza Doolittle & Flume','club'],
+    ['Meet Me Halfway','Black Eyed Peas','y2k'],['Miss You','Southstar','club'],['Another Day in Paradise','Phil Collins','classic'],
+    ['Atemlos durch die Nacht','Helene Fischer','y2k'],['Ohne Dich (schlaf’ ich heut Nacht nicht ein)','Münchener Freiheit','eighties'],
+    ['All Around The World (La La La)','R3HAB & A Touch Of Class','euro'],['Viva La Vida','Coldplay','classic'],
+    ['Crying at the Discoteque','Alcazar','disco'],['Tainted Love','Soft Cell','eighties'],['Inner Smile','Texas','y2k'],
+    ['feel away','slowthai, James Blake & Mount Kimbie','club'],['Ta reine','Angèle','y2k'],['Tout oublier','Angèle & Roméo Elvis','y2k'],
+    ['Irgendwie, irgendwo, irgendwann','Nena','eighties'],['The Days (NOTION Remix)','Chrystal','club'],['Lay All Your Love On Me','ABBA','disco'],
+    ['Love Me JeJe','Tems','club'],['All That She Wants','Ace of Base','euro'],['Hung Up','Madonna','disco'],['Relax, Take It Easy','MIKA','y2k'],
+    ['Rhythm Is a Dancer','SNAP!','euro'],['Dancing in the Moonlight','Toploader','y2k'],
+    ['Gimme! Gimme! Gimme! (A Man After Midnight)','ABBA','disco'],['What Is Love (7" Mix)','Haddaway','euro'],['Be My Lover','La Bouche','euro'],
+    ['Africa','TOTO','eighties'],['Sweet Dreams (Are Made of This)','Eurythmics','eighties'],
+    ['Get Lucky (Radio Edit)','Daft Punk feat. Pharrell Williams & Nile Rodgers','disco'],['Promiscuous','Nelly Furtado feat. Timbaland','y2k'],
+    ['Only Girl (In The World)','Rihanna','y2k'],['Maneater','Nelly Furtado','y2k'],['Say It Right','Nelly Furtado','y2k'],
+    ['All Good Things (Come To An End)','Nelly Furtado','y2k'],['Love Story','Taylor Swift','classic']
+  ];
+  const ERAS = ['italo','disco','eighties','euro','y2k','club','classic'];
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+  const cut = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
+  // font size that fits `len` characters of a font with average glyph width `w` (em) into `room` px
+  const fit = (len, base, w, room = 260, min = 11) => Math.max(min, Math.min(base, room / (w * Math.max(1, len))));
+  function rnd(seed){ let s = seed || 1; return () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return ((s >>> 0) % 10000) / 10000; }; }
+
+  function eraItalo(id, h, R, T, A){
+    const pals = [['#EFE2C6','#3B2414'],['#E9C79A','#2A1A10'],['#1F3B3F','#F1E3C4'],['#F3D9B1','#4A1F12']];
+    const [bg, ink] = pals[h % pals.length];
+    const cols = ['#B8432A','#DB7A2C','#E8B23F','#7D8B4A','#2F5D6A'];
+    const cx = 110 + Math.round(R() * 80);
+    let s = `<rect width="300" height="300" fill="${bg}"/>`;
+    cols.forEach((c, k) => { s += `<circle cx="${cx}" cy="318" r="${178 - k * 26}" fill="${c}"/>`; });
+    s += `<circle cx="${cx}" cy="318" r="48" fill="${bg}"/>`;
+    s += `<circle cx="${cx + 70}" cy="${150 - Math.round(R() * 20)}" r="20" fill="#E8B23F" opacity=".9"/>`;
+    s += `<rect x="232" y="18" width="50" height="16" fill="none" stroke="${ink}" stroke-width="1"/><text x="257" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="700" letter-spacing="1.5" fill="${ink}">STEREO</text>`;
+    s += `<text x="20" y="66" font-family="Shrikhand, cursive" font-size="${fit(T.len, 32, .62, 200)}" fill="${ink}">${T.s}</text>`;
+    s += `<text x="20" y="88" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="2" fill="${ink}">${A.s.toUpperCase()}</text>`;
+    return { s, ink };
+  }
+  function eraEighties(id, h, R, T, A){
+    const alt = h % 2;
+    const bg = alt ? '#0E1A24' : '#140F2B';
+    const s1 = alt ? '#4FF0E0' : '#FF4FA3', s2 = alt ? '#FFE45C' : '#FFB347', grid = alt ? '#2FB8FF' : '#B44CFF';
+    let s = `<defs><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s2}"/><stop offset="1" stop-color="${s1}"/></linearGradient></defs>`;
+    s += `<rect width="300" height="300" fill="${bg}"/>`;
+    s += `<circle cx="150" cy="178" r="80" fill="url(#${id}g)"/>`;
+    for (let i = 0; i < 6; i++) s += `<rect x="60" y="${170 + i * 9}" width="180" height="${1.5 + i * 1.1}" fill="${bg}"/>`;
+    s += `<rect x="0" y="216" width="300" height="84" fill="${bg}"/>`;
+    [222, 232, 246, 266, 292].forEach(y => { s += `<line x1="0" y1="${y}" x2="300" y2="${y}" stroke="${grid}" stroke-width="1.4" opacity=".8"/>`; });
+    for (let x = -300; x <= 600; x += 60) s += `<line x1="150" y1="216" x2="${x}" y2="300" stroke="${grid}" stroke-width="1.2" opacity=".75"/>`;
+    s += `<text x="20" y="62" font-family="Bebas Neue, sans-serif" font-size="${fit(T.len, 46, .42)}" letter-spacing="1.5" fill="#5FE1E8">${T.s.toUpperCase()}</text>`;
+    s += `<text x="20" y="84" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="2" fill="#F4C6E8">${A.s.toUpperCase()}</text>`;
+    return { s, ink: '#F4C6E8' };
+  }
+  function eraDisco(id, h, R, T, A){
+    const bg = h % 2 ? '#0B0B0D' : '#2A0F35';
+    let s = `<defs><clipPath id="${id}c"><circle cx="198" cy="186" r="72"/></clipPath><radialGradient id="${id}r" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`;
+    s += `<rect width="300" height="300" fill="${bg}"/>`;
+    if ((h >>> 7) % 2){
+      for (let i = 0; i < 18; i++){ const a1 = Math.PI + i * Math.PI / 18, a2 = a1 + Math.PI / 36; s += `<path d="M150 300 L${150 + 420 * Math.cos(a1)} ${300 + 420 * Math.sin(a1)} L${150 + 420 * Math.cos(a2)} ${300 + 420 * Math.sin(a2)} Z" fill="${i % 2 ? '#E9C46A' : '#C2185B'}" opacity=".55"/>`; }
+      s += `<rect x="0" y="0" width="300" height="100" fill="${bg}"/>`;
+      s += `<circle cx="150" cy="300" r="74" fill="#E9C46A"/><circle cx="150" cy="300" r="56" fill="${bg}"/><circle cx="150" cy="300" r="40" fill="#C2185B"/>`;
+      s += `<text x="20" y="64" font-family="Monoton, cursive" font-size="${fit(T.len, 30, .98)}" fill="#E9C46A">${T.s.toUpperCase()}</text>`;
+      s += `<text x="20" y="86" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="2" fill="#EDE3D1">${A.s.toUpperCase()}</text>`;
+      return { s, ink: '#EDE3D1' };
+    }
+    s += `<line x1="198" y1="96" x2="198" y2="114" stroke="#9A9AA2" stroke-width="2"/>`;
+    s += `<g clip-path="url(#${id}c)"><rect x="120" y="108" width="160" height="160" fill="#6E6E78"/>`;
+    for (let y = 112; y < 262; y += 12) for (let x = 124; x < 274; x += 12){ const g = 90 + Math.round(R() * 150); s += `<rect x="${x}" y="${y}" width="10.5" height="10.5" fill="rgb(${g},${g},${g + 12})"/>`; }
+    s += `<circle cx="198" cy="186" r="72" fill="url(#${id}r)"/></g>`;
+    for (let i = 0; i < 5; i++){ const x = 30 + R() * 240, y = 110 + R() * 170, r = 5 + R() * 9; s += `<path d="M${x} ${y - r} L${x + r * .22} ${y - r * .22} L${x + r} ${y} L${x + r * .22} ${y + r * .22} L${x} ${y + r} L${x - r * .22} ${y + r * .22} L${x - r} ${y} L${x - r * .22} ${y - r * .22} Z" fill="#F7E08B"/>`; }
+    s += `<text x="20" y="64" font-family="Monoton, cursive" font-size="${fit(T.len, 30, .98)}" fill="#E9C46A">${T.s.toUpperCase()}</text>`;
+    s += `<text x="20" y="86" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="2" fill="#EDE3D1">${A.s.toUpperCase()}</text>`;
+    return { s, ink: '#EDE3D1' };
+  }
+  function eraEuro(id, h, R, T, A){
+    const pairs = [['#FF2E93','#3A2BFF'],['#FFE600','#FF5A1F'],['#00D1FF','#7A2BFF'],['#2BFF88','#008CFF']];
+    const [c1, c2] = pairs[h % pairs.length];
+    let s = `<defs><linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>
+      <linearGradient id="${id}m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#A9B1BD"/><stop offset=".55" stop-color="#4E5663"/><stop offset="1" stop-color="#EEF1F5"/></linearGradient></defs>`;
+    s += `<rect width="300" height="300" fill="url(#${id}b)"/>`;
+    s += `<path d="M-10 230 C 80 150, 200 260, 320 160" stroke="#fff" stroke-width="7" fill="none" opacity=".85"/>`;
+    s += `<path d="M-10 246 C 80 166, 200 276, 320 176" stroke="#111" stroke-width="2" fill="none" opacity=".5"/>`;
+    for (let x = 0; x < 300; x += 12) s += `<rect x="${x}" y="268" width="12" height="12" fill="${(x / 12) % 2 ? '#111' : '#fff'}"/><rect x="${x}" y="280" width="12" height="12" fill="${(x / 12) % 2 ? '#fff' : '#111'}"/>`;
+    let pts = ''; for (let i = 0; i < 32; i++){ const a = Math.PI * i / 16, r = i % 2 ? 40 : 56; pts += `${(226 + Math.cos(a) * r).toFixed(1)},${(158 + Math.sin(a) * r).toFixed(1)} `; }
+    s += `<polygon points="${pts}" fill="#FFE600" stroke="#111" stroke-width="2"/>`;
+    s += `<text x="226" y="155" text-anchor="middle" font-family="Audiowide, sans-serif" font-size="12" fill="#111">MAXI</text><text x="226" y="170" text-anchor="middle" font-family="Audiowide, sans-serif" font-size="12" fill="#111">SINGLE</text>`;
+    s += `<text x="20" y="70" font-family="Audiowide, sans-serif" font-size="${fit(T.len, 30, .78)}" fill="url(#${id}m)" stroke="#111" stroke-width="1.1" paint-order="stroke">${T.s.toUpperCase()}</text>`;
+    s += `<text x="20" y="92" font-family="Audiowide, sans-serif" font-size="11" fill="#fff" letter-spacing="1">${A.s.toUpperCase()}</text>`;
+    return { s, ink: '#111' };
+  }
+  function eraY2k(id, h, R, T, A){
+    const sets = [['#F9C6E8','#C9C2FF','#B8F3EE'],['#FFE3B8','#FFC2DD','#C6D8FF'],['#D4FFE8','#B9E3FF','#E7C9FF']];
+    const st = sets[h % sets.length];
+    let s = `<defs><linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${st[0]}"/><stop offset=".5" stop-color="${st[1]}"/><stop offset="1" stop-color="${st[2]}"/></linearGradient>
+      <radialGradient id="${id}o" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".6" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`;
+    s += `<rect width="300" height="300" fill="url(#${id}b)"/>`;
+    if ((h >>> 7) % 2){
+      const cx = 178 + R() * 30, cy = 192;
+      s += `<circle cx="${cx}" cy="${cy}" r="88" fill="#E6E8EE" stroke="#fff" stroke-width="2"/>`;
+      ['#FF8AD8','#FFD36E','#8AF2C9','#8AB8FF','#C79BFF'].forEach((c, k) => { s += `<path d="M${cx} ${cy} L${cx + 88 * Math.cos(k * 1.25)} ${cy + 88 * Math.sin(k * 1.25)} A88 88 0 0 1 ${cx + 88 * Math.cos(k * 1.25 + .5)} ${cy + 88 * Math.sin(k * 1.25 + .5)} Z" fill="${c}" opacity=".45"/>`; });
+      for (let r = 80; r > 30; r -= 9) s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#fff" stroke-width=".8" opacity=".7"/>`;
+      s += `<circle cx="${cx}" cy="${cy}" r="24" fill="#F4F5F8" stroke="#B9BCC6" stroke-width="1"/><circle cx="${cx}" cy="${cy}" r="9" fill="url(#${id}b)"/>`;
+    } else {
+      s += `<circle cx="${180 + R() * 40}" cy="${185 + R() * 30}" r="86" fill="url(#${id}o)"/>`;
+    }
+    for (let i = 0; i < 7; i++){ const x = 40 + R() * 240, y = 110 + R() * 170, r = 6 + R() * 16; s += `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".28" stroke="#fff" stroke-width="1.2"/><circle cx="${x - r * .35}" cy="${y - r * .35}" r="${r * .22}" fill="#fff" opacity=".9"/>`; }
+    for (let i = 0; i < 3; i++){ const x = 60 + R() * 200, y = 120 + R() * 140, r = 6 + R() * 5; s += `<path d="M${x} ${y - r} Q${x} ${y} ${x + r} ${y} Q${x} ${y} ${x} ${y + r} Q${x} ${y} ${x - r} ${y} Q${x} ${y} ${x} ${y - r} Z" fill="#fff"/>`; }
+    s += `<rect x="0" y="0" width="16" height="300" fill="#fff" opacity=".5"/>`;
+    for (let y = 30; y < 290; y += 34) s += `<line x1="4" y1="${y}" x2="12" y2="${y}" stroke="#7D7A8C" stroke-width="1" opacity=".6"/>`;
+    s += `<rect x="1.5" y="1.5" width="297" height="297" fill="none" stroke="#fff" stroke-width="3" opacity=".75"/>`;
+    s += `<text x="30" y="64" font-family="Unbounded, sans-serif" font-weight="700" font-size="${fit(T.len, 26, .8, 250)}" fill="#2B1846">${T.s}</text>`;
+    s += `<text x="30" y="84" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="1.5" fill="#5B3F80">${A.s}</text>`;
+    return { s, ink: '#5B3F80' };
+  }
+  function eraClub(id, h, R, T, A){
+    const dark = h % 3 === 0;
+    const bg = dark ? '#121212' : '#E9E6DF', ink = dark ? '#EDE9E1' : '#121212';
+    const acc = ['#E8452C','#2D5BFF','#F2B705','#121212'][(h >>> 3) % 4];
+    let s = `<defs><pattern id="${id}d" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.6" fill="${ink}"/></pattern></defs>`;
+    s += `<rect width="300" height="300" fill="${bg}"/>`;
+    const v = (h >>> 6) % 3;
+    if (v === 0){ s += `<circle cx="150" cy="300" r="132" fill="${acc === ink ? '#E8452C' : acc}"/><rect x="18" y="168" width="264" height="132" fill="url(#${id}d)" opacity=".35"/>`; }
+    else if (v === 1){ for (let i = 0; i < 6; i++) s += `<rect x="${170 + i * 20}" y="${110 + (i % 3) * 18}" width="12" height="${190 - (i % 3) * 18}" fill="${i === 2 ? acc : ink}"/>`; s += `<rect x="18" y="200" width="130" height="80" fill="url(#${id}d)"/>`; }
+    else { s += `<circle cx="150" cy="195" r="78" fill="none" stroke="${ink}" stroke-width="2"/><circle cx="150" cy="195" r="40" fill="${acc === ink ? '#2D5BFF' : acc}"/><circle cx="150" cy="195" r="4" fill="${bg}"/><line x1="18" y1="195" x2="282" y2="195" stroke="${ink}" stroke-width="1"/>`; }
+    s += `<text x="20" y="40" font-family="IBM Plex Mono, monospace" font-weight="700" font-size="${fit(T.len, 19, .62)}" fill="${ink}">${T.s.toUpperCase()}</text>`;
+    s += `<text x="20" y="58" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="1" fill="${ink}">${A.s}</text>`;
+    s += `<line x1="20" y1="72" x2="280" y2="72" stroke="${ink}" stroke-width="1"/>`;
+    s += `<text x="20" y="88" font-family="IBM Plex Mono, monospace" font-size="8.5" letter-spacing="1.5" fill="${ink}">33⅓ RPM · SIDE A · 12"</text>`;
+    return { s, ink };
+  }
+  function eraClassic(id, h, R, T, A){
+    const pals = [['#C9902F','#3B1A10'],['#7E9AA8','#1C2630'],['#B5523B','#2A1410']];
+    const [c1, c2] = pals[h % pals.length];
+    let s = `<defs><radialGradient id="${id}b" cx="45%" cy="40%" r="75%"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs>`;
+    s += `<rect width="300" height="300" fill="url(#${id}b)"/>`;
+    for (let i = 0; i < 9; i++){ const y = 30 + R() * 240, w = 8 + R() * 22; s += `<path d="M${-20 + R() * 40} ${y} C ${80 + R() * 40} ${y - 30 + R() * 60}, ${180 + R() * 40} ${y - 30 + R() * 60}, ${300 + R() * 30} ${y + R() * 20 - 10}" stroke="${R() > .5 ? '#F1E3C4' : '#1A0E08'}" stroke-width="${w}" stroke-linecap="round" fill="none" opacity="${(.06 + R() * .12).toFixed(2)}"/>`; }
+    s += `<rect x="12" y="12" width="276" height="276" fill="none" stroke="#E9D9B0" stroke-width="1.6"/><rect x="18" y="18" width="264" height="264" fill="none" stroke="#E9D9B0" stroke-width=".8"/>`;
+    s += `<text x="150" y="156" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-weight="600" font-size="${fit(T.len, 34, .5, 236)}" fill="#F4E8CC">${T.s}</text>`;
+    s += `<text x="150" y="180" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="2.5" fill="#E9D9B0">${A.s.toUpperCase()}</text>`;
+    return { s, ink: '#E9D9B0' };
+  }
+  const ERA_FN = { italo: eraItalo, disco: eraDisco, eighties: eraEighties, euro: eraEuro, y2k: eraY2k, club: eraClub, classic: eraClassic };
+  const PRICES = ['CHF 4.–','CHF 2.50','€ 3,00','CHF 6.–','2 FOR 10','MINT','€ 5'];
+
+  function sleeveSVG(rec, idx){
+    const h = hash(rec.key + '|' + rec.title);
+    const R = rnd(h);
+    const era = ERA_FN[rec.era] ? rec.era : ERAS[h % ERAS.length];
+    const id = 'sv' + idx + '_' + (h % 9973);
+    const tt = cut(rec.title, 24), aa = cut(rec.artist, 34);
+    const T = { s: esc(tt), len: tt.length }, A = { s: esc(aa), len: aa.length };
+    const { s, ink } = ERA_FN[era](id, h, R, T, A);
+    // wear
+    let w = `<defs><linearGradient id="${id}f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#3B2A1A" stop-opacity=".12"/></linearGradient></defs>`;
+    w += `<rect width="300" height="300" fill="url(#${id}f)"/>`;
+    w += `<circle cx="150" cy="150" r="${120 + Math.round(R() * 8)}" fill="none" stroke="#fff" stroke-width="16" opacity=".07"/>`;
+    w += `<circle cx="150" cy="150" r="129" fill="none" stroke="#000" stroke-width="1.5" opacity=".07"/>`;
+    w += `<rect x="1" y="1" width="298" height="298" fill="none" stroke="#fff" stroke-width="2.5" opacity=".22" stroke-dasharray="${18 + Math.round(R() * 20)} 5 ${30 + Math.round(R() * 30)} 3 9 11"/>`;
+    if (R() > .4) w += `<path d="M0 0 L${10 + R() * 8} 0 L0 ${10 + R() * 8} Z" fill="#fff" opacity=".3"/>`;
+    if (R() > .5) w += `<path d="M300 300 L${288 - R() * 8} 300 L300 ${288 - R() * 8} Z" fill="#fff" opacity=".3"/>`;
+    if (h % 3 === 0){ const y = 40 + (h % 200); w += `<line x1="0" y1="${y}" x2="300" y2="${y + 30 - (h % 60)}" stroke="#fff" stroke-width="1" opacity=".16"/>`; }
+    const stick = h % 5;
+    if (stick < 2){
+      const p = esc(PRICES[(h >>> 5) % PRICES.length]);
+      w += `<g transform="rotate(${-10 + Math.round(R() * 8)} 60 268)"><rect x="22" y="255" width="78" height="26" rx="2" fill="#FFF8E6"/><rect x="22" y="255" width="78" height="26" rx="2" fill="none" stroke="#C0392B" stroke-width="1" stroke-dasharray="3 2"/><text x="61" y="273" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="700" font-size="12" fill="#C0392B">${p}</text></g>`;
+    } else if (stick === 2){
+      w += `<circle cx="262" cy="262" r="24" fill="#FF7A1A"/><text x="262" y="266" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="700" font-size="11" fill="#1A0E08">SALE</text>`;
+    }
+    const cat = 'JLK-' + String(idx + 1).padStart(3, '0');
+    w += `<text x="284" y="${stick === 2 ? 222 : 292}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="7.5" letter-spacing="1" fill="${ink}" opacity=".75">${cat}</text>`;
+    return `<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${s}${w}</svg>`;
+  }
+
+  // ---------- config ----------
+  // Paste the Google Apps Script web-app URL here after deploying it.
+  const ENDPOINT = (window.JW_CONFIG && typeof window.JW_CONFIG.endpoint === 'string') ? window.JW_CONFIG.endpoint : '';
+  const HAS_BACKEND = /^https:\/\/script\.google\.com\//.test(ENDPOINT);
+
+  // ---------- elements ----------
+  const $ = id => document.getElementById(id);
+  const crateEl = $('crateEl'), counterEl = $('counter'), nowTitle = $('nowTitle');
+  const scrim = $('scrim'), form = $('form'), nameIn = $('nameIn'), songIn = $('songIn'), artistIn = $('artistIn');
+  const msgEl = $('msg'), saveBtn = $('saveBtn');
+  const rsvpBtn = $('rsvpBtn'), rsvpNote = $('rsvpNote'), statusEl = $('status'), guestsEl = $('guests');
+
+  // ---------- state ----------
+  let guests = [];
+  let records = [];
+  let current = 0;
+  let lastFocus = null;
+  let mySong = null;
+  try { mySong = JSON.parse(localStorage.getItem('jw30-rsvp') || 'null'); } catch (e) {}
+
+  const clean = (id, d) => ({
+    id,
+    name: (typeof d?.name === 'string' ? d.name : '').trim().slice(0, 24) || 'A mystery guest',
+    song: (typeof d?.song === 'string' ? d.song : '').trim().slice(0, 60),
+    artist: (typeof d?.artist === 'string' ? d.artist : '').trim().slice(0, 40),
+    createdAt: typeof d?.createdAt === 'number' ? d.createdAt : 0
+  });
+
+  // ---------- crate ----------
+  function buildRecords(){
+    records = TRACKS.map((t, i) => ({ key: 'p' + i, title: t[0], artist: t[1], era: t[2], by: null }));
+    guests.filter(g => g.song).forEach(g => records.push({ key: 'g' + g.id, title: g.song, artist: g.artist || 'Unknown artist', by: g.name }));
+  }
+  function renderCrate(){
+    const keepKey = records[current] ? records[current].key : null;
+    buildRecords();
+    const bc = document.getElementById('badgeCount'); if (bc) bc.textContent = records.length;
+    crateEl.textContent = '';
+    records.forEach((r, i) => {
+      const slot = document.createElement('div'); slot.className = 'slot'; slot.dataset.i = i;
+      const sleeve = document.createElement('div'); sleeve.className = 'sleeve';
+      const card = document.createElement('div'); card.className = 'card';
+      const front = document.createElement('button'); front.type = 'button'; front.className = 'face front';
+      front.setAttribute('aria-label', `${r.title} by ${r.artist}${r.by ? ', nominated by ' + r.by : ''}. Flip sleeve`);
+      front.innerHTML = sleeveSVG(r, i);
+      if (r.by){ const st = document.createElement('span'); st.className = 'sticker'; st.textContent = '+ ' + r.by; front.appendChild(st); }
+      front.addEventListener('click', () => { if (i === current) toggleFlip(slot); else goTo(i); });
+      const back = document.createElement('div'); back.className = 'face back';
+      const top = document.createElement('div');
+      const side = document.createElement('div'); side.className = 'side'; side.textContent = (i % 2 ? 'Side B' : 'Side A') + ' — No. ' + String(i + 1).padStart(2, '0');
+      const t = document.createElement('div'); t.className = 't'; t.textContent = r.title;
+      const a = document.createElement('div'); a.className = 'a'; a.textContent = r.artist;
+      top.append(side, t, a);
+      const bottom = document.createElement('div');
+      const by = document.createElement('div'); by.className = 'by'; by.textContent = r.by ? 'Nominated by ' + r.by : 'Picked by Julinka';
+      const links = document.createElement('div'); links.className = 'links';
+      const link = document.createElement('a'); link.href = PLAYLIST; link.target = '_blank'; link.rel = 'noopener'; link.textContent = 'Playlist ↗';
+      const close = document.createElement('button'); close.type = 'button'; close.textContent = 'Flip back';
+      close.addEventListener('click', () => toggleFlip(slot));
+      links.append(link, close);
+      bottom.append(by, links);
+      back.append(top, bottom);
+      card.append(front, back); sleeve.appendChild(card); slot.appendChild(sleeve); crateEl.appendChild(slot);
+    });
+    const idx = keepKey ? records.findIndex(r => r.key === keepKey) : -1;
+    current = idx >= 0 ? idx : Math.min(current, records.length - 1);
+    requestAnimationFrame(() => { scrollToIndex(current, false); layout(); });
+  }
+  function toggleFlip(slot){
+    const on = !slot.classList.contains('flipped');
+    crateEl.querySelectorAll('.slot.flipped').forEach(s => s.classList.remove('flipped'));
+    if (on) slot.classList.add('flipped');
+    const back = slot.querySelector('.back a');
+    if (on && back) setTimeout(() => back.focus({ preventScroll: true }), 350);
+  }
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function layout(){
+    const rect = crateEl.getBoundingClientRect();
+    const mid = rect.left + rect.width / 2;
+    let best = 0, bestD = Infinity;
+    crateEl.querySelectorAll('.slot').forEach(slot => {
+      const r = slot.getBoundingClientRect();
+      const c = r.left + r.width / 2;
+      const d = (c - mid) / r.width;
+      const ad = Math.abs(d);
+      if (ad < bestD){ bestD = ad; best = +slot.dataset.i; }
+      const sleeve = slot.firstChild;
+      if (reduce){ sleeve.style.transform = ''; slot.style.zIndex = String(1000 - Math.round(ad * 10)); return; }
+      const rot = Math.max(-62, Math.min(62, -d * 58));
+      const z = -Math.min(ad, 3) * 120;
+      const lift = ad < .5 ? (1 - ad * 2) * -14 : 0;
+      sleeve.style.transform = `translateY(${lift}px) translateZ(${z}px) rotateY(${rot}deg)`;
+      sleeve.style.filter = `brightness(${Math.max(.45, 1 - ad * .22)})`;
+      slot.style.zIndex = String(1000 - Math.round(ad * 10));
+    });
+    if (best !== current){
+      const prev = crateEl.querySelector('.slot.flipped'); if (prev) prev.classList.remove('flipped');
+      current = best;
+    }
+    const r = records[current];
+    if (r){
+      counterEl.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(records.length).padStart(2, '0');
+      nowTitle.textContent = r.title + ' — ' + r.artist + (r.by ? '  (+ ' + r.by + ')' : '');
+    }
+  }
+  function scrollToIndex(i, smooth){
+    const slot = crateEl.querySelector(`.slot[data-i="${i}"]`); if (!slot) return;
+    const target = slot.offsetLeft + slot.offsetWidth / 2 - crateEl.clientWidth / 2;
+    crateEl.scrollTo({ left: target, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  }
+  function goTo(i){ i = Math.max(0, Math.min(records.length - 1, i)); scrollToIndex(i, true); }
+  let ticking = false;
+  crateEl.addEventListener('scroll', () => { if (!ticking){ ticking = true; requestAnimationFrame(() => { ticking = false; layout(); }); } }, { passive: true });
+  window.addEventListener('resize', () => { scrollToIndex(current, false); layout(); });
+  $('prevBtn').addEventListener('click', () => goTo(current - 1));
+  $('nextBtn').addEventListener('click', () => goTo(current + 1));
+  $('flipBtn').addEventListener('click', () => { const s = crateEl.querySelector(`.slot[data-i="${current}"]`); if (s) toggleFlip(s); });
+  crateEl.addEventListener('keydown', e => {
+    if (e.target !== crateEl) return;
+    if (e.key === 'ArrowRight'){ e.preventDefault(); goTo(current + 1); }
+    if (e.key === 'ArrowLeft'){ e.preventDefault(); goTo(current - 1); }
+  });
+
+  // ---------- dialog ----------
+  function openDialog(){
+    lastFocus = document.activeElement;
+    msgEl.textContent = '';
+    scrim.hidden = false;
+    setTimeout(() => nameIn.focus(), 30);
+  }
+  function closeDialog(){ scrim.hidden = true; if (lastFocus) lastFocus.focus(); }
+  [rsvpBtn, $('plusBtn')].forEach(b => b.addEventListener('click', openDialog));
+  document.querySelectorAll('[data-open-rsvp]').forEach(b => b.addEventListener('click', openDialog));
+  scrim.addEventListener('click', e => { if (e.target === scrim || e.target.hasAttribute('data-close')) closeDialog(); });
+  scrim.addEventListener('keydown', e => { if (e.key === 'Escape') closeDialog(); });
+
+  let busy = false;
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (busy) return;
+    const name = nameIn.value.trim().slice(0, 24);
+    const song = songIn.value.trim().slice(0, 60);
+    const artist = artistIn.value.trim().slice(0, 40);
+    if (!name){ msgEl.textContent = 'Add your name.'; nameIn.focus(); return; }
+    if (!song){ msgEl.textContent = 'Add a song for the crate.'; songIn.focus(); return; }
+    if (!HAS_BACKEND){ msgEl.textContent = 'RSVPs open very soon. Text Julinka in the meantime!'; return; }
+    busy = true; saveBtn.disabled = true; saveBtn.textContent = 'Saving…'; msgEl.textContent = '';
+    try {
+      const res = await fetch(ENDPOINT, { method: 'POST', body: JSON.stringify({ name, song, artist, website: $('website').value }) });
+      const out = await res.json();
+      if (!out || !out.ok) throw new Error('not ok');
+      const temp = clean('local-' + Date.now(), { name, song, artist, createdAt: Date.now() });
+      guests = guests.concat([temp]);
+      mySong = { name, song, artist };
+      try { localStorage.setItem('jw30-rsvp', JSON.stringify(mySong)); } catch (e) {}
+      renderGuests(); renderCrate();
+      form.reset(); closeDialog();
+      setTimeout(() => { const i = records.findIndex(r => r.key === 'g' + temp.id); if (i >= 0){ document.getElementById('crate').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); goTo(i); } }, 500);
+      setTimeout(load, 4000);
+    } catch (err){
+      msgEl.textContent = "That didn't save. Check your connection and try again, or text Julinka.";
+    } finally { busy = false; saveBtn.disabled = false; saveBtn.textContent = 'Count me in'; }
+  });
+
+  function updateButton(){
+    rsvpBtn.textContent = mySong ? 'Add another record' : "I'm in + add a record";
+    rsvpNote.textContent = mySong ? `You're on the list with “${mySong.song}”.` : '';
+  }
+
+  // ---------- guest list ----------
+  function renderGuests(){
+    guestsEl.textContent = '';
+    if (!guests.length){
+      const li = document.createElement('li'); li.className = 'empty'; li.style.display = 'block';
+      li.textContent = HAS_BACKEND ? 'No one on the list yet. Be the first.' : 'The guest list opens very soon.';
+      guestsEl.appendChild(li);
+    }
+    guests.forEach(g => {
+      const li = document.createElement('li');
+      const n = document.createElement('span'); n.className = 'gn'; n.textContent = g.name;
+      const s = document.createElement('span'); s.className = 'gs'; s.textContent = g.song ? `♪ ${g.song}${g.artist ? ' — ' + g.artist : ''}` : '';
+      li.append(n, s, document.createElement('span'));
+      guestsEl.appendChild(li);
+    });
+    updateButton();
+  }
+
+  // ---------- data ----------
+  let lastSig = '';
+  async function load(){
+    if (!HAS_BACKEND) return;
+    try {
+      const res = await fetch(ENDPOINT, { method: 'GET' });
+      const out = await res.json();
+      const list = Array.isArray(out && out.guests) ? out.guests : [];
+      const next = list.map((d, i) => clean('r' + i + '-' + (typeof d.createdAt === 'number' ? d.createdAt : i), d)).sort((a, b) => a.createdAt - b.createdAt);
+      const sig = JSON.stringify(next.map(g => [g.id, g.name, g.song, g.artist]));
+      statusEl.textContent = '';
+      if (sig === lastSig) return;
+      lastSig = sig; guests = next;
+      renderGuests(); renderCrate();
+    } catch (e){
+      if (!guests.length) statusEl.textContent = "The guest list can't be loaded right now.";
+    }
+  }
+
+  renderCrate();
+  renderGuests();
+  load();
+  setInterval(() => { if (!document.hidden) load(); }, 30000);
+})();
+</script>
+</body>
+</html>
