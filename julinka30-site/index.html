@@ -421,14 +421,23 @@ from 6 pm till late</dd></div>
     ['All Around The World (La La La)','R3HAB & A Touch Of Class','euro'],['Viva La Vida','Coldplay','classic'],
     ['Crying at the Discoteque','Alcazar','disco'],['Tainted Love','Soft Cell','eighties'],['Inner Smile','Texas','y2k'],
     ['feel away','slowthai, James Blake & Mount Kimbie','club'],['Ta reine','Angèle','y2k'],['Tout oublier','Angèle & Roméo Elvis','y2k'],
-    ['Irgendwie, irgendwo, irgendwann','Nena','eighties'],['The Days (NOTION Remix)','Chrystal','club'],['Lay All Your Love On Me','ABBA','disco'],
+    ['Irgendwie, irgendwo, irgendwann','Nena','eighties'],['The Days (NOTION Remix)','Chrystal & NOTION','club'],['Self Aware','LUM!X','euro'],['Lay All Your Love On Me','ABBA','disco'],
     ['Love Me JeJe','Tems','club'],['All That She Wants','Ace of Base','euro'],['Hung Up','Madonna','disco'],['Relax, Take It Easy','MIKA','y2k'],
     ['Rhythm Is a Dancer','SNAP!','euro'],['Dancing in the Moonlight','Toploader','y2k'],
     ['Gimme! Gimme! Gimme! (A Man After Midnight)','ABBA','disco'],['What Is Love (7" Mix)','Haddaway','euro'],['Be My Lover','La Bouche','euro'],
     ['Africa','TOTO','eighties'],['Sweet Dreams (Are Made of This)','Eurythmics','eighties'],
     ['Get Lucky (Radio Edit)','Daft Punk feat. Pharrell Williams & Nile Rodgers','disco'],['Promiscuous','Nelly Furtado feat. Timbaland','y2k'],
     ['Only Girl (In The World)','Rihanna','y2k'],['Maneater','Nelly Furtado','y2k'],['Say It Right','Nelly Furtado','y2k'],
-    ['All Good Things (Come To An End)','Nelly Furtado','y2k'],['Love Story','Taylor Swift','classic']
+    ['All Good Things (Come To An End)','Nelly Furtado','y2k'],['Love Story','Taylor Swift','classic'],
+    ['Ella, elle l’a','France Gall','eighties'],['Les démons de minuit','Images','eighties'],['On va s’aimer','Gilbert Montagné','eighties'],
+    ['Partenaire Particulier','Partenaire Particulier','eighties'],['Trois nuits par semaine','Indochine','eighties'],
+    ['Diamant (Love Hotel Band)','Yung Hurn','club'],['Nummer 1','Capital Bra & Samra','club'],['Roller','Apache 207','club'],
+    ['Diamonds','Yung Kafa & Kücük Efendi','club'],['Schlechtes Vorbild','Sido','y2k'],['Mein Block','Sido','y2k'],
+    ['Wackelkontakt','Oimara','y2k'],['Sonnenmädchen (Charming Horses Extended Mix)','LIZOT, Charming Horses & Jason Anousheh','club'],
+    ['Changes','Faul & Wad & PNAU','club'],['A Horse with No Name','America','classic'],['Our House','Madness','eighties'],
+    ['Perfekte Welle','Juli','y2k'],['Les démons de minuit (Version single)','Images','eighties'],['Don’t You Want Me','The Human League','eighties'],
+    ['Voyage voyage','Desireless','eighties'],['Controlla','Drake','club'],['Energy (Stay Far Away)','Skepta & Wizkid','club'],
+    ['Yo x Ti, Tu x Mi','ROSALÍA & Ozuna','y2k']
   ];
   const ERAS = ['italo','disco','eighties','euro','y2k','club','classic'];
 
@@ -619,7 +628,12 @@ from 6 pm till late</dd></div>
   // ---------- crate ----------
   function buildRecords(){
     records = TRACKS.map((t, i) => ({ key: 'p' + i, title: t[0], artist: t[1], era: t[2], by: null }));
-    guests.filter(g => g.song).forEach(g => records.push({ key: 'g' + g.id, title: g.song, artist: g.artist || 'Unknown artist', by: g.name }));
+    const norm = t => String(t).toLowerCase().replace(/\s*[\(\[].*$/, '').replace(/\s+-\s+.*$/, '').replace(/[^a-z0-9à-ÿ]+/g, ' ').trim();
+    guests.filter(g => g.song).forEach(g => {
+      const dup = records.find(r => !r.by && norm(r.title) === norm(g.song));
+      if (dup){ dup.by = g.name; return; }
+      records.push({ key: 'g' + g.id, title: g.song, artist: g.artist || 'Unknown artist', by: g.name });
+    });
     records.forEach((r, i) => { r.n = i; });
     if (shuffleOrder){
       const pos = new Map(shuffleOrder.map((k, i) => [k, i]));
